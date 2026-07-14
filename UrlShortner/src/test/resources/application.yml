@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:url_shortener_test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+# Custom configurations needed by Spring beans under test
+app:
+  base-url: http://localhost:8080/r/
+  jwt:
+    secret: MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI=
+    expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  snowflake:
+    worker-id: 1
+    datacenter-id: 1
