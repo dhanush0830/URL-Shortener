@@ -8,6 +8,7 @@ import Shortner.UrlShortner.entity.User;
 import Shortner.UrlShortner.exception.ConflictException;
 import Shortner.UrlShortner.exception.ResourceNotFoundException;
 import Shortner.UrlShortner.exception.UnauthorizedException;
+import Shortner.UrlShortner.repository.AnalyticsRepository;
 import Shortner.UrlShortner.repository.UrlRepository;
 import Shortner.UrlShortner.repository.UserRepository;
 import Shortner.UrlShortner.util.ShortCodeGenerator;
@@ -26,6 +27,7 @@ public class UrlService {
 
     private final UrlRepository urlRepository;
     private final UserRepository userRepository;
+    private final AnalyticsRepository analyticsRepository;
     private final ShortCodeGenerator shortCodeGenerator;
 
     @Value("${app.base-url}")
@@ -37,10 +39,12 @@ public class UrlService {
     public UrlService(
             UrlRepository urlRepository,
             UserRepository userRepository,
+            AnalyticsRepository analyticsRepository,
             ShortCodeGenerator shortCodeGenerator
     ) {
         this.urlRepository = urlRepository;
         this.userRepository = userRepository;
+        this.analyticsRepository = analyticsRepository;
         this.shortCodeGenerator = shortCodeGenerator;
     }
 
@@ -107,6 +111,7 @@ public class UrlService {
     @Transactional
     public void deleteUrl(Long id, String currentUserEmail) {
         Url url = fetchAndValidateOwnership(id, currentUserEmail);
+        analyticsRepository.deleteByUrlId(url.getId());
         urlRepository.delete(url);
     }
 

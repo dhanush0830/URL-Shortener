@@ -88,6 +88,7 @@ public class AdminService {
         if (!urlRepository.existsById(urlId)) {
             throw new ResourceNotFoundException("URL not found with id: " + urlId);
         }
+        analyticsRepository.deleteByUrlId(urlId);
         urlRepository.deleteById(urlId);
     }
 

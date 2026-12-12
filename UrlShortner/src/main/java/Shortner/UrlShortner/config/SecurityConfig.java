@@ -77,7 +77,7 @@ public class SecurityConfig {
                     // Permit redirection endpoint publicly.
                     .requestMatchers("/r/**").permitAll()
                     // Permit Swagger API documentation publicly.
-                    .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                    .requestMatchers("/v3/api-docs/**", "/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                     // Permit anonymous URL shortening endpoint.
                     .requestMatchers("/api/v1/urls/public").permitAll()
                     // All other endpoints require full authentication.

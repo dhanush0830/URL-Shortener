@@ -48,8 +48,10 @@ public class RefreshTokenService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
 
-        // Enforce session hygiene: remove older tokens for this user.
+        // Enforce session hygiene: remove older tokens for this user and flush before inserting a new one
+        // because GenerationType.IDENTITY executes the INSERT immediately before queued Hibernate DELETEs.
         refreshTokenRepository.deleteByUser(user);
+        refreshTokenRepository.flush();
 
         RefreshToken refreshToken = RefreshToken.builder()
                 .user(user)
